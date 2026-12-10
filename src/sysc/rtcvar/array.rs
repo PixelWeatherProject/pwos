@@ -18,11 +18,11 @@ pub struct RtcArray<T: RtcObject, const N: usize> {
 
 impl<T: RtcObject, const N: usize> RtcArray<T, N> {
     /// Internal constant to assert that `N` > 0 at compile time.
-    const _ASSERT: () = assert!(N > 0, "RtcArray capacity must be > 0");
+    const ASSERT_NONZERO_CAPACITY: () = assert!(N > 0, "RtcArray capacity must be > 0");
 
     /// Creates a new zero-length array.
     pub const fn const_new(default_value: T) -> Self {
-        let () = Self::_ASSERT;
+        let () = Self::ASSERT_NONZERO_CAPACITY;
 
         Self {
             inner: [default_value; N],
