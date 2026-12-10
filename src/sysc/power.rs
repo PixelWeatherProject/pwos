@@ -14,9 +14,9 @@ pub fn mcu_sleep(time: Option<Duration>) -> ! {
     if super::usbctl::is_connected() {
         log::debug!("Using fake sleep instead of deep sleep");
         fake_sleep(time)
-    } else {
-        deep_sleep(time)
     }
+
+    deep_sleep(time)
 }
 
 /// Puts the device into deep sleep for the specified amount of time, or indefinetly, if the duration is [None].
